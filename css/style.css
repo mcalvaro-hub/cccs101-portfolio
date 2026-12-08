@@ -1,16 +1,16 @@
 /* 0. Design Tokens */
 :root {
-    --color-primary: #1e3a8a;
-    --color-primary-hover: #1e40af;
-    --color-dark: #0f172a;
+    --color-primary: #0a5c80;        /* ocean blue */
+    --color-primary-hover: #084a66;
+    --color-dark: #0b2a3a;           /* deep sea */
     --color-text: #1e293b;
     --color-muted: #475569;
-    --color-subtle: #64748b;
-    --color-border: #e2e8f0;
+    --color-subtle: #52606f;
+    --color-border: #e6d9b8;         /* sand */
     --color-surface: #ffffff;
-    --color-page: #f8fafc;
-    --color-tint: #eff6ff;
-    --color-focus: #93c5fd;
+    --color-page: #fdf6e3;           /* cream */
+    --color-tint: #e0f4f4;           /* turquoise foam */
+    --color-focus: #e0533f;          /* coral */
     --radius: 8px;
 }
 
