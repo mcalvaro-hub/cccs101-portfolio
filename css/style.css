@@ -413,3 +413,19 @@ thead th {
         flex-direction: column;
     }
 }
+/* 17. Domains page: source list and local-need headings */
+.source-list {
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+}
+
+.source-list li + li {
+    margin-top: 0.5rem;
+}
+
+.need-card h4 {
+    font-size: 1rem;
+    color: var(--color-primary);
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+}
