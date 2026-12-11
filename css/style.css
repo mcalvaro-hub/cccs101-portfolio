@@ -429,3 +429,99 @@ thead th {
     margin-top: 1rem;
     margin-bottom: 0.25rem;
 }
+/* 18. Beach theme: animated background and see-through content box */
+:root {
+    --glass: rgba(253, 246, 227, 0.78);
+    --glass-card: rgba(255, 255, 255, 0.88);
+    --glass-dark: rgba(11, 42, 58, 0.85);
+    /* One pixel-art cloud, drawn as squares (each shadow is one 12px block) */
+    --cloud: 12px 0 #fff, 24px 0 #fff, 36px 0 #fff,
+             -24px 12px #fff, -12px 12px #fff, 0 12px #fff, 12px 12px #fff, 24px 12px #fff, 36px 12px #fff, 48px 12px #fff, 60px 12px #fff,
+             -36px 24px #fff, -24px 24px #fff, -12px 24px #fff, 0 24px #fff, 12px 24px #fff, 24px 24px #fff, 36px 24px #fff, 48px 24px #fff, 60px 24px #fff, 72px 24px #fff;
+}
+
+/* Layer 1: the beach image, slightly wider than the screen so it can slowly drift */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 -4%;
+    z-index: -1;
+    background: url("../assets/images/beach-bg.png") center / cover no-repeat;
+    image-rendering: pixelated;
+    animation: beach-pan 40s ease-in-out infinite alternate;
+}
+
+/* Layers 2 and 3: two pixel clouds drifting across the sky */
+body::after,
+html::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    z-index: -1;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    box-shadow: var(--cloud);
+    opacity: 0.9;
+    pointer-events: none;
+    animation: cloud-drift 70s linear infinite;
+}
+
+body::after {
+    top: 6vh;
+}
+
+html::after {
+    top: 15vh;
+    animation-duration: 105s;
+    animation-delay: -40s;
+}
+
+@keyframes beach-pan {
+    from { transform: translateX(-2%); }
+    to   { transform: translateX(2%); }
+}
+
+@keyframes cloud-drift {
+    from { transform: translateX(-200px); }
+    to   { transform: translateX(calc(100vw + 200px)); }
+}
+
+/* The see-through box in the middle */
+.container {
+    flex: 0 0 auto;
+    width: min(1100px, calc(100% - 2rem));
+    margin: 2rem auto;
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(11, 42, 58, 0.25);
+}
+
+.site-header {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.site-footer {
+    background-color: var(--glass-dark);
+    color: #e2e8f0;
+}
+
+.card,
+.reflection,
+.quick-facts {
+    background-color: var(--glass-card);
+}
+
+/* Stop the motion for people who turned on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    html::after {
+        animation: none;
+    }
+}
