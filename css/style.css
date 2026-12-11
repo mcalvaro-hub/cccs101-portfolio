@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Pixelify Sans";
+    src: url("../assets/fonts/PixelifySans-Regular.woff2") format("woff2");
+    font-display: swap;
+}
 /* 0. Design Tokens */
 :root {
     --color-primary: #0a5c80;        /* ocean blue */
@@ -440,13 +445,14 @@ thead th {
              -36px 24px #fff, -24px 24px #fff, -12px 24px #fff, 0 24px #fff, 12px 24px #fff, 24px 24px #fff, 36px 24px #fff, 48px 24px #fff, 60px 24px #fff, 72px 24px #fff;
 }
 
-/* Layer 1: the beach image, slightly wider than the screen so it can slowly drift */
+/* Layer 1: the animated surfer GIF, slightly wider than the screen so it can slowly drift */
 body::before {
     content: "";
     position: fixed;
     inset: 0 -4%;
     z-index: -1;
-    background: url("../assets/images/beach-bg.png") center / cover no-repeat;
+    background: #1aa9f0 url("../assets/images/surf-bg.gif") center / cover no-repeat;
+    image-rendering: pixelated;      /* keeps the pixel art sharp when it is scaled up */
     animation: beach-pan 40s ease-in-out infinite alternate;
 }
 
@@ -522,5 +528,10 @@ html::after {
     body::after,
     html::after {
         animation: none;
+    }
+
+    /* CSS cannot pause a GIF, so show the still beach picture instead (WCAG 2.2.2) */
+    body::before {
+        background-image: url("../assets/images/beach-bg.png");
     }
 }
