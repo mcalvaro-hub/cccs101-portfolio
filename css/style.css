@@ -1,8 +1,3 @@
-@font-face {
-    font-family: "Pixelify Sans";
-    src: url("../assets/fonts/PixelifySans-Regular.woff2") format("woff2");
-    font-display: swap;
-}
 /* 0. Design Tokens */
 :root {
     --color-primary: #0a5c80;        /* ocean blue */
@@ -17,6 +12,10 @@
     --color-tint: #e0f4f4;           /* turquoise foam */
     --color-focus: #e0533f;          /* coral */
     --radius: 8px;
+    --font-pixel: "Pixelify Sans", "Courier New", monospace;   /* retro game: logo, h1, nav, labels */
+    --font-heading: "Fredoka", "Trebuchet MS", sans-serif;      /* rounded boardwalk sign: h2-h4, buttons */
+    --font-script: "Pacifico", "Brush Script MT", cursive;      /* classic surf-shop script: subtitles only */
+    --font-body: "Nunito", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* soft and easy to read */
 }
 
 /* 1. Reset */
@@ -534,4 +533,132 @@ html::after {
     body::before {
         background-image: url("../assets/images/beach-bg.png");
     }
+}
+/* 19. Contact page */
+.contact-list {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.contact-list li + li {
+    margin-top: 0.75rem;
+}
+
+.contact-list a,
+.quick-facts a {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.contact-form button {
+    margin-top: 1.25rem;
+    padding: 0.6rem 1.5rem;
+    font: inherit;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.reflection h3 + .artifact-meta {
+    margin-top: 0;
+}
+
+/* 20. Beach font system (four fonts, each with one job)
+   Pixelify Sans  - matches the pixel-art backgrounds
+   Fredoka        - rounded, friendly headings like painted beach signs
+   Pacifico       - surf-shop script, used only for short subtitles
+   Nunito         - rounded body text that stays readable at length */
+body {
+    font-family: var(--font-body);
+}
+
+h1,
+.logo a,
+.nav-links a,
+.artifact-meta {
+    font-family: var(--font-pixel);
+}
+
+h2, h3, h4,
+.btn,
+.skills-list li,
+.qa-list dt,
+caption,
+thead th,
+.contact-form button {
+    font-family: var(--font-heading);
+}
+
+.subtitle {
+    font-family: var(--font-script);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+h1 {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+h2, h3, h4 {
+    font-weight: 600;
+}
+
+.hero-section h1 {
+    font-size: 2.75rem;
+}
+
+.logo a {
+    font-size: 1.5rem;
+}
+
+.nav-links a {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.card h3 {
+    font-size: 1.4rem;
+}
+
+.artifact-meta {
+    font-weight: 500;
+}
+
+.btn {
+    font-weight: 500;
 }
