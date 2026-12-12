@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | McRoy Alvaro - CCCS 101 E-Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..800&family=Pacifico&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,41 +27,97 @@
 
 <main id="main-content" class="container">
     <section class="hero-section">
-        <h1>Projects</h1>
-        <p class="subtitle">Work from my CCCS 101 laboratory activities, with what I learned from each</p>
+        <h1>My Projects</h1>
+        <p class="subtitle">Selected artifacts from CCCS 101: Introduction to Computing</p>
     </section>
 
-    <section class="project-group">
-        <h2>Laboratory Artifacts</h2>
+    <section id="computational-thinking" class="project-group">
+        <h2>Computational Thinking</h2>
         <div class="cards-grid">
             <article class="card">
-                <h3>[Artifact 1 title]</h3>
-                <p class="artifact-meta">[Laboratory Exercise #] | [Flowchart / Pseudocode / Screenshot] | Skills: [skill 1, skill 2]</p>
+                <h3>Number Guessing Game Flowchart</h3>
+                <p class="artifact-meta">CCCS 101 practice | Flowchart | Skills: sequence, selection, repetition</p>
                 <figure>
-                    <img src="assets/images/placeholder.svg" alt="[Describe what the image shows in one sentence]" width="800" height="450">
-                    <figcaption>[Short caption for the image.]</figcaption>
+                    <img src="assets/images/guessing-game-flowchart.svg" alt="Flowchart that starts, sets a hidden secret number to 7, inputs a guess, and asks whether the guess equals the secret. If yes, it displays You win and ends. If no, it displays Try again and loops back to the input step." width="800" height="450">
+                    <figcaption>Guessing game drawn with ISO flowchart symbols.</figcaption>
                 </figure>
-                <p><strong>What I did:</strong> [1-2 sentences about what you made and how.]</p>
-                <p><strong>What I learned:</strong> [1-2 sentences about one thing this taught you.]</p>
+                <p><strong>What I did:</strong> I turned a simple guessing game into a flowchart, using a diamond for the yes or no decision and parallelograms for input and output.</p>
+                <p><strong>What I learned:</strong> A loop in a flowchart is just an arrow that goes back to an earlier step, which showed me how a game keeps asking for input until the player wins.</p>
             </article>
+
             <article class="card">
-                <h3>[Pseudocode artifact title]</h3>
-                <p class="artifact-meta">[Laboratory Exercise #] | Pseudocode | Skills: [selection, decomposition]</p>
+                <h3>Player Health Check</h3>
+                <p class="artifact-meta">CCCS 101 practice | Pseudocode | Skills: selection, ordering conditions</p>
                 <pre><code>START
-    [REPLACE with your own pseudocode]
+INPUT health
+IF health &lt;= 0 THEN
+    DISPLAY "Game over"
+ELSE IF health &lt; 30 THEN
+    DISPLAY "Low health! Use a potion"
+ELSE
+    DISPLAY "Keep exploring"
+END IF
 END</code></pre>
-                <p><strong>What I did:</strong> [1-2 sentences about the problem your pseudocode solves.]</p>
-                <p><strong>What I learned:</strong> [1-2 sentences about one thing this taught you.]</p>
+                <p><strong>What I did:</strong> I wrote pseudocode that decides what message a game shows based on the player's health.</p>
+                <p><strong>What I learned:</strong> The order of the conditions matters. If the low health check came first, a player with 0 health would see a potion tip instead of Game over.</p>
             </article>
+        </div>
+    </section>
+
+    <section id="systems-cli" class="project-group">
+        <h2>Systems and CLI</h2>
+        <div class="cards-grid">
             <article class="card">
-                <h3>[Artifact 3 title]</h3>
-                <p class="artifact-meta">[Laboratory Exercise #] | [Flowchart / Pseudocode / Screenshot] | Skills: [skill 1, skill 2]</p>
+                <h3>Decimal 45 to Binary and Hex</h3>
+                <p class="artifact-meta">CCCS 101 practice | Number systems | Skills: binary, hexadecimal, conversion</p>
                 <figure>
-                    <img src="assets/images/placeholder.svg" alt="[Describe what the image shows in one sentence]" width="800" height="450">
-                    <figcaption>[Short caption for the image.]</figcaption>
+                    <img src="assets/images/decimal-45-to-binary-hex.svg" alt="Worked conversion of decimal 45. Repeated division by 2 gives remainders 1, 0, 1, 1, 0, 1, which read from bottom to top make binary 101101. Grouping the bits as 0010 and 1101 gives hexadecimal 2D." width="800" height="450">
+                    <figcaption>Division by 2, then grouping bits in fours for hex.</figcaption>
                 </figure>
-                <p><strong>What I did:</strong> [1-2 sentences about what you made and how.]</p>
-                <p><strong>What I learned:</strong> [1-2 sentences about one thing this taught you.]</p>
+                <p><strong>What I did:</strong> I converted the decimal number 45 to binary by dividing by 2, then to hexadecimal by grouping the bits.</p>
+                <p><strong>What I learned:</strong> Division gives the bits from right to left, so the remainders must be read from bottom to top. Grouping bits in fours makes hex much easier.</p>
+            </article>
+
+            <article class="card">
+                <h3>Setting Up My Project in PowerShell</h3>
+                <p class="artifact-meta">CCCS 101 practice | Command line | Skills: navigation, file management</p>
+                <pre><code>cd FP_Alvaro\cccs101-portfolio
+mkdir css, assets\images
+New-Item README.md
+Copy-Item components_demo.html index.html
+dir *.html</code></pre>
+                <p><strong>What I did:</strong> I used PowerShell to move into my project folder, create the folders, copy the starter page into six pages, and list the results.</p>
+                <p><strong>What I learned:</strong> Commands run exactly as typed. When I pasted two commands together on one line, it created a stray folder, so now I run one command at a time and check with dir.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="networking-security" class="project-group">
+        <h2>Networking and Security</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <h3>How My Laptop Reaches a Website</h3>
+                <p class="artifact-meta">CCCS 101 practice | Network diagram | Skills: DNS, HTTPS, client-server</p>
+                <figure>
+                    <img src="assets/images/web-request-path.svg" alt="Diagram of a laptop request going through a Wi-Fi router to the ISP. The ISP asks a DNS server for the website's IP address and gets the answer, then sends an HTTPS request to the web server. The page travels back to the laptop." width="800" height="450">
+                    <figcaption>The path of one web request, including the DNS lookup.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I drew the path a web request takes from my laptop through the router and ISP to the web server, including the DNS lookup.</p>
+                <p><strong>What I learned:</strong> DNS works like a phonebook that turns a name into an IP address before the page is requested, so a DNS problem can make sites unreachable even when the Internet is on.</p>
+            </article>
+
+            <article class="card">
+                <h3>Safe Computing Checklist</h3>
+                <p class="artifact-meta">CCCS 101 practice | Checklist | Skills: authentication, updates, safe browsing</p>
+                <ul>
+                    <li>Use a strong, different password for each account.</li>
+                    <li>Turn on multi-factor authentication (MFA).</li>
+                    <li>Keep my system and apps updated.</li>
+                    <li>Check for HTTPS before entering personal details.</li>
+                    <li>Do not click links or attachments from unknown senders.</li>
+                </ul>
+                <p><strong>What I did:</strong> I wrote a five-point checklist of habits that protect my accounts and files.</p>
+                <p><strong>What I learned:</strong> Security comes from small habits repeated every day. MFA means a stolen password alone cannot open my account.</p>
             </article>
         </div>
     </section>
