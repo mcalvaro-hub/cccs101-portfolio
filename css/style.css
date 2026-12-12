@@ -4,8 +4,8 @@
     --color-primary-hover: #084a66;
     --color-dark: #0b2a3a;           /* deep sea */
     --color-text: #1e293b;
-    --color-muted: #475569;
-    --color-subtle: #52606f;
+    --color-muted: #334155;
+    --color-subtle: #3b4756;
     --color-border: #e6d9b8;         /* sand */
     --color-surface: #ffffff;
     --color-page: #fdf6e3;           /* cream */
@@ -983,7 +983,7 @@ body {
 /* 23. Smaller layout so the beach background shows
    Narrower sidebar and content window, centered, with more see-through glass and a smaller sticker. */
 :root {
-    --glass: rgba(253, 246, 227, 0.66);
+    --glass: rgba(253, 246, 227, 0.76);
 }
 
 body {
@@ -1057,5 +1057,118 @@ input, textarea, button, pre, code,
 @media (max-width: 768px) {
     .project-group .card {
         flex-basis: 100%;
+    }
+}
+
+/* 27. Final-project fixes: profile layout, focus styles, small-screen spacing, contrast */
+.profile-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.profile-layout .profile-photo {
+    flex: 0 0 auto;
+    width: 220px;
+    height: auto;
+    margin-bottom: 0;
+}
+
+.profile-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-facts {
+    margin-bottom: 2rem;
+}
+
+main > aside.quick-facts {
+    margin-top: 1.5rem;
+}
+
+.card figure ul {
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+    .hero-section {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-layout {
+        flex-direction: column;
+    }
+
+    .profile-layout .profile-photo {
+        width: min(220px, 100%);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section h1 {
+        font-size: 1.6rem;
+    }
+
+    .sticker_1 {
+        width: 72px;
+        top: -26px;
+        right: -8px;
+    }
+}
+
+/* Stacked two-column blocks fill the width instead of sizing to their content (no sideways scroll at 320 px) */
+@media (max-width: 1100px) {
+    .about-layout {
+        align-items: stretch;
+    }
+
+    .about-side,
+    .about-main {
+        width: auto;
+        max-width: 100%;
+    }
+}
+
+/* Keep the whole sticker on screen at the top of the page */
+.sticker_1 {
+    top: -10px;
+    right: -14px;
+}
+
+@media (max-width: 480px) {
+    .sticker_1 {
+        top: -8px;
+        right: -6px;
+    }
+}
+
+/* Smooth, fully rounded (pill) buttons with a softer press animation */
+.nav-links a,
+.nav-links a.active,
+.btn,
+.btn-submit {
+    border-radius: 999px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+/* Reduced motion: no movement on hover or press */
+@media (prefers-reduced-motion: reduce) {
+    .nav-links a,
+    .btn,
+    .btn-submit {
+        transition: none;
     }
 }
