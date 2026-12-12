@@ -668,3 +668,385 @@ h2, h3, h4 {
     color: var(--color-muted);
     font-size: 0.95rem;
 }
+/* Contact form */
+.contact-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-subtle);
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    font: inherit;
+    color: var(--color-text);
+}
+
+.contact-form textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.btn-submit {
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.contact-form p {
+    margin-top: 1rem;
+    color: var(--color-muted);
+}
+/* 19. Arcade-style buttons: navigation, card links, form button */
+.nav-links {
+    gap: 0.9rem;
+}
+
+.nav-links a,
+.btn,
+.btn-submit {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 3px solid var(--color-dark);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--color-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.btn,
+.btn-submit {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    align-self: flex-start;
+}
+
+.nav-links a:hover,
+.nav-links a:focus,
+.btn:hover,
+.btn-submit:hover {
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-dark);
+    text-decoration: none;
+}
+
+.nav-links a:active,
+.btn:active,
+.btn-submit:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-dark);
+}
+
+/* The current page's button stays filled in */
+.nav-links a.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: 3px solid var(--color-dark);
+    padding: 0.5rem 1rem;
+}
+
+.nav-links a.active:hover,
+.nav-links a.active:focus {
+    background-color: var(--color-primary-hover);
+    color: #ffffff;
+}
+
+/* Chess and Sade section */
+.chess-figure img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--color-dark);
+}
+
+.music-player {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* No movement for people who turned on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+    .nav-links a,
+    .btn,
+    .btn-submit {
+        transition: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:active,
+    .btn:hover,
+    .btn:active,
+    .btn-submit:hover,
+    .btn-submit:active {
+        transform: none;
+    }
+}
+
+/* 21. Pixel font everywhere (one font for the whole site) */
+*, *::before, *::after {
+    font-family: var(--font-pixel);
+}
+
+.subtitle {
+    font-weight: 500;
+}
+
+/* About page: single column now that the side box is gone */
+.about-single {
+    display: block;
+}
+
+.about-single .about-main {
+    max-width: 100%;
+}
+
+.about-single .chess-figure {
+    margin-bottom: 1.25rem;
+}
+
+
+/* 22. Layout overhaul: left-sidebar portfolio template
+   Sidebar card (photo, logo, nav) on the left, content window on the right, sticker on the window's corner. */
+body {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 2rem;
+    align-items: start;
+    padding: 0 2rem 0 1rem;
+}
+
+.site-header {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 1rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin: 1rem 0;
+    padding: 1.5rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border: 3px solid var(--color-dark);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--color-dark);
+}
+
+.logo {
+    text-align: center;
+}
+
+.logo::before {
+    content: "";
+    display: block;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 1rem;
+    border: 4px solid var(--color-dark);
+    border-radius: 50%;
+    background: url("../assets/images/profile.webp") center / cover no-repeat;
+    box-shadow: 4px 4px 0 var(--color-dark);
+}
+
+.nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.nav-links a,
+.nav-links a.active {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    margin: 1rem 0 0;
+    border: 3px solid var(--color-dark);
+    box-shadow: 8px 8px 0 var(--color-dark);
+}
+
+.hero-section {
+    text-align: left;
+    padding-right: clamp(70px, 10vw, 140px);
+}
+
+.card {
+    flex: 1 1 calc(50% - 1.5rem);
+}
+
+.site-footer {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 1.5rem 0 1rem;
+    border-radius: 12px;
+}
+
+/* sticker_1: peeling off the top right corner of the content window */
+.sticker_1 {
+    position: absolute;
+    top: -34px;
+    right: -20px;
+    z-index: 5;
+    width: clamp(90px, 13vw, 170px);
+    height: auto;
+    transform: rotate(8deg);
+    filter: drop-shadow(3px 4px 3px rgba(11, 42, 58, 0.45));
+    pointer-events: none;
+}
+
+/* Tablet and phone: sidebar becomes a top bar */
+@media (max-width: 900px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        padding: 0 1rem;
+    }
+
+    .site-header {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+        max-height: none;
+        margin: 1rem 0 0;
+    }
+
+    .logo::before {
+        width: 90px;
+        height: 90px;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a,
+    .nav-links a.active {
+        display: inline-block;
+        width: auto;
+    }
+
+    .container,
+    .site-footer {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .container {
+        margin-top: 2rem;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+}
+
+/* 23. Smaller layout so the beach background shows
+   Narrower sidebar and content window, centered, with more see-through glass and a smaller sticker. */
+:root {
+    --glass: rgba(253, 246, 227, 0.66);
+}
+
+body {
+    grid-template-columns: 220px minmax(0, 800px);
+    justify-content: center;
+    column-gap: 1.5rem;
+}
+
+.site-header {
+    padding: 1rem;
+    gap: 1rem;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.logo::before {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 0.75rem;
+}
+
+.logo a {
+    font-size: 1.2rem;
+}
+
+.container {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    box-shadow: 6px 6px 0 var(--color-dark);
+}
+
+.hero-section h1 {
+    font-size: 2.1rem;
+}
+
+.sticker_1 {
+    width: clamp(64px, 8vw, 100px);
+    top: -22px;
+    right: -14px;
+}
+
+.hero-section {
+    padding-right: clamp(50px, 7vw, 90px);
+}
+
+@media (max-width: 900px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 24. Fix: older rules (sections 2 and 20) still pointed headings, buttons and subtitles at Fredoka, Pacifico and Nunito.
+   Those rules are more specific than the * rule in section 21, so they won. Pointing every font token at the pixel font fixes all of them. */
+:root {
+    --font-heading: var(--font-pixel);
+    --font-script: var(--font-pixel);
+    --font-body: var(--font-pixel);
+}
+
+body,
+h1, h2, h3, h4,
+p, li, dt, dd, a, span, strong, em, cite, label, caption, th, td, figcaption,
+input, textarea, button, pre, code,
+.subtitle, .btn, .btn-submit, .artifact-meta, .nav-links a, .logo a {
+    font-family: var(--font-pixel);
+}

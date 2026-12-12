@@ -6,7 +6,7 @@
     <title>Contact | McRoy Alvaro - CCCS 101 E-Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..800&family=Pacifico&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,37 +29,35 @@
 </header>
 
 <main id="main-content" class="container">
+    <img class="sticker_1" src="assets/images/sticker_1.png" alt="" width="787" height="486">
     <section class="hero-section">
-        <h1>Contact</h1>
-        <p class="subtitle">Send me a message or visit my GitHub profile</p>
+        <h1>Contact Me</h1>
+        <p class="subtitle">Questions, feedback, or just saying hello</p>
     </section>
 
     <div class="about-layout">
-        <div class="about-main">
-            <section>
-                <h2>Send a Message</h2>
-                <!-- Opens the visitor's email app. Replace the address below with your real email. -->
-                <form class="contact-form" action="mailto:your-email@example.com" method="post" enctype="text/plain">
-                    <label for="name">McRoy C. Alvaro</label>
-                    <input type="text" id="name" name="name" autocomplete="name" required>
+        <section class="about-main contact-form">
+            <h2>Send Me a Message</h2>
+            <form>
+                <label for="full-name">Full name</label>
+                <input type="text" id="full-name" name="full-name" required>
 
-                    <label for="email">mcalvaro@my.cspc.edu.ph</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
 
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="6" required></textarea>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
 
-                    <button type="submit">Send message</button>
-                </form>
-            </section>
-        </div>
+                <button type="submit" class="btn-submit">Send message</button>
+            </form>
+            <p>This form is a demonstration and does not send a message. Please use the email link instead.</p>
+        </section>
 
         <aside class="about-side quick-facts">
-            <h2>Find Me Online</h2>
-            <ul class="contact-list">
-                <li>Email: <a href="mailto:your-email@example.com">your-email@example.com</a></li>
-                <li>GitHub: <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">github.com/your-username</a></li>
-                <li>School: Camarines Sur Polytechnic Colleges</li>
+            <h2>Other Ways to Reach Me</h2>
+            <ul>
+                <li><a href="mailto:mcalvaro@my.cspc.edu.ph">Email McRoy at mcalvaro@my.cspc.edu.ph</a></li>
+                <li><a href="https://github.com/mcalvaro-hub" target="_blank" rel="noopener noreferrer">McRoy's GitHub profile (opens in a new tab)</a></li>
             </ul>
         </aside>
     </div>

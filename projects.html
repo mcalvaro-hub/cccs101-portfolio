@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | McRoy Alvaro - CCCS 101 E-Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,40 +29,70 @@
 </header>
 
 <main id="main-content" class="container">
+    <img class="sticker_1" src="assets/images/sticker_1.png" alt="" width="787" height="486">
     <section class="hero-section">
         <h1>My Projects</h1>
         <p class="subtitle">Selected artifacts from CCCS 101: Introduction to Computing</p>
     </section>
 
-    <section id="computational-thinking" class="project-group">
+       <section id="computational-thinking" class="project-group">
         <h2>Computational Thinking</h2>
         <div class="cards-grid">
             <article class="card">
-                <h3>Number Guessing Game Flowchart</h3>
-                <p class="artifact-meta">CCCS 101 practice | Flowchart | Skills: sequence, selection, repetition</p>
+                <h3>Water Tariff Billing Flowchart</h3>
+                <p class="artifact-meta">Learning Task 2 | Flowchart | Skills: decomposition, selection, abstraction</p>
                 <figure>
-                    <img src="assets/images/guessing-game-flowchart.svg" alt="Flowchart that starts, sets a hidden secret number to 7, inputs a guess, and asks whether the guess equals the secret. If yes, it displays You win and ends. If no, it displays Try again and loops back to the input step." width="800" height="450">
-                    <figcaption>Guessing game drawn with ISO flowchart symbols.</figcaption>
+                    <img src="assets/images/water-billing-flowchart.webp" alt="Flowchart of a water billing algorithm. It reads consumption and senior status, sets the base fee and surcharge, then checks whether consumption is over 35, over 20, or over 10 cubic meters to calculate the tier 1, tier 2 and tier 3 charges. It then calculates the subtotal, gives a 5 percent discount if the customer is a senior citizen, adds the surcharge, prints the total bill, and ends." width="1176" height="2278">
+                    <figcaption>Flowchart for a tiered water bill with a senior citizen discount.</figcaption>
                 </figure>
-                <p><strong>What I did:</strong> I turned a simple guessing game into a flowchart, using a diamond for the yes or no decision and parallelograms for input and output.</p>
-                <p><strong>What I learned:</strong> A loop in a flowchart is just an arrow that goes back to an earlier step, which showed me how a game keeps asking for input until the player wins.</p>
+                <p><strong>What I did:</strong> I broke a municipal water bill into six sub-tasks, wrote pseudocode and a flowchart, and checked it with a trace table for 8, 28 and 42 cubic meters.</p>
+                <p><strong>What I learned:</strong> Testing the highest tier first lets each branch charge the full lower tiers without counting anything twice. My trace table gave PHP 155.00, 507.15 and 924.00, which matched my hand calculations.</p>
             </article>
 
             <article class="card">
-                <h3>Player Health Check</h3>
-                <p class="artifact-meta">CCCS 101 practice | Pseudocode | Skills: selection, ordering conditions</p>
-                <pre><code>START
-INPUT health
-IF health &lt;= 0 THEN
-    DISPLAY "Game over"
-ELSE IF health &lt; 30 THEN
-    DISPLAY "Low health! Use a potion"
-ELSE
-    DISPLAY "Keep exploring"
-END IF
+                <h3>Bicol River Flood Alert</h3>
+                <p class="artifact-meta">Learning Task 2 | Pseudocode | Skills: loops, accumulators, peak tracking</p>
+                <pre><code>BEGIN
+    SET total_water = 0
+    SET peak_water = 0
+    SET critical_hours = 0
+    SET previous_H = 0
+
+    FOR t = 1 TO 12
+    DO
+        INPUT H
+        total_water = total_water + H
+        IF H &gt; peak_water THEN
+            peak_water = H
+        END IF
+        IF t &gt; 1 THEN
+            riseRate = H - previous_H
+        ELSE
+            riseRate = 0
+        END IF
+        IF H &lt; 3.0 THEN
+            DISPLAY "STATUS: NORMAL (Green Light)"
+        ELSE IF H &lt; 5.0 THEN
+            DISPLAY "STATUS: ALERT (Yellow Light)"
+            DISPLAY "Hourly Rise Rate: ", riseRate
+        ELSE IF H &lt; 7.0 THEN
+            DISPLAY "STATUS: PRE-EVACUATION (Orange Light)"
+            DISPLAY "Sound pulsed warning siren"
+        ELSE
+            DISPLAY "STATUS: CRITICAL EVACUATION (Red Light)"
+            DISPLAY "Trigger continuous siren"
+            DISPLAY "Send SMS emergency broadcast"
+            critical_hours = critical_hours + 1
+        END IF
+        previous_H = H
+    END FOR
+    average_water = total_water / 12
+    DISPLAY "Peak Water Level: ", peak_water, " meters"
+    DISPLAY "Average Water Level: ", average_water, " meters"
+    DISPLAY "Total Critical Hours: ", critical_hours
 END</code></pre>
-                <p><strong>What I did:</strong> I wrote pseudocode that decides what message a game shows based on the player's health.</p>
-                <p><strong>What I learned:</strong> The order of the conditions matters. If the low health check came first, a player with 0 health would see a potion tip instead of Game over.</p>
+                <p><strong>What I did:</strong> I designed pseudocode for a river station that reads 12 hourly water levels, picks a warning status for each one, and then reports the peak, the average and the hours spent in critical status.</p>
+                <p><strong>What I learned:</strong> One loop can hold three patterns at once: a running total, a peak tracker and a counter. Checking the limits from lowest to highest with ELSE IF means each reading matches exactly one status.</p>
             </article>
         </div>
     </section>
