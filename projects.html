@@ -118,6 +118,29 @@ END</code></pre>
         </div>
     </section>
 
+    <section id="programming" class="project-group">
+        <h2>Programming</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <h3>DickLucky Mall Register</h3>
+                <p class="artifact-meta">[Subject code] Final Project | Python | Skills: functions, CSV file handling, input validation, regular expressions</p>
+                <pre><code>def compute_receipt(items, cart):
+    """Give back (lines, total); each line is (name, quantity, subtotal)."""
+    lines = []
+    total = 0.0
+    for code, quantity in cart.items():
+        item = find(items, "item_code", code)
+        subtotal = round(item["price"] * quantity, 2)
+        lines.append((item["item_name"], quantity, subtotal))
+        total += subtotal
+    return lines, round(total, 2)</code></pre>
+                <p><strong>What I did:</strong> I built a menu-driven console app for mall cashiers. Registrars log in (with 3 attempts), manage customers and items, record purchases with a receipt, and read a summary report that includes low-stock items. Everything is saved to CSV files, and every important action is added to a timestamped activity log.</p>
+                <p><strong>What I learned:</strong> Splitting a program of over 1,000 lines into small functions for loading, saving, validating and menus made it much easier to fix. Checking input with regular expressions, such as item codes like BV-0001 and card numbers like MC-00001, stops bad data before it reaches the files.</p>
+                <a class="btn" href="assets/files/dicklucky-mall/main.py" download>Download the source code (main.py)</a>
+            </article>
+        </div>
+    </section>
+
     <section id="systems-cli" class="project-group">
         <h2>Systems and CLI</h2>
         <div class="cards-grid">
