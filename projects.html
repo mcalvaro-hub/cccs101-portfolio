@@ -94,6 +94,27 @@ END</code></pre>
                 <p><strong>What I did:</strong> I designed pseudocode for a river station that reads 12 hourly water levels, picks a warning status for each one, and then reports the peak, the average and the hours spent in critical status.</p>
                 <p><strong>What I learned:</strong> One loop can hold three patterns at once: a running total, a peak tracker and a counter. Checking the limits from lowest to highest with ELSE IF means each reading matches exactly one status.</p>
             </article>
+                <article class="card">
+                <h3>Latin Honors Eligibility Checker</h3>
+                <p class="artifact-meta">Learning Task 2 | Flowchart | Skills: nested selection, guard clauses, abstraction</p>
+                <figure>
+                    <img src="assets/images/honors-eligibility-flowchart.webp" alt="Flowchart of an academic standing checker. It inputs the student's name, GWA, credit units, failing count and violation status. If the GWA is above 3.00 or there are failing grades, the standing is Disqualified or Non-Graduating. Otherwise a student with no violation is placed by GWA as Summa Cum Laude, Magna Cum Laude, Cum Laude, Academic Distinction or Regular Graduation, and a student with a violation gets Regular Graduation. The name and standing are then output." width="1856" height="2251">
+                    <figcaption>Decision flowchart for academic standing and Latin honors.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I built a decision flowchart that first rejects students who cannot graduate, then splits students with a clean record, who can earn Latin honors by GWA, from students with a violation, who can only graduate as Regular.</p>
+                <p><strong>What I learned:</strong> Checking the disqualifying conditions first keeps the rest of the logic short, and the GWA ranges must not overlap or leave gaps.</p>
+            </article>
+
+            <article class="card">
+                <h3>Flood Alert Flowchart</h3>
+                <p class="artifact-meta">Learning Task 2 | Flowchart | Skills: loops, accumulators, peak tracking</p>
+                <figure>
+                    <img src="assets/images/flood-alert-flowchart.webp" alt="Flowchart of a flood alert loop. It sets the total, peak, critical hours and previous level to zero, then repeats for 12 hourly readings: input the water level, add it to the total, update the peak if higher, work out the rise rate, and show Normal below 3 meters, Alert below 5, Pre-evacuation below 7, or Critical Evacuation otherwise while counting critical hours. After the loop it calculates the average and displays the peak, average and critical hours." width="1442" height="2283">
+                    <figcaption>Flowchart for the 12-hour Bicol River flood alert loop.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I drew the flood alert loop as a flowchart, with the loop arrow returning to the "for t = 1 to 12" decision after each hourly reading.</p>
+                <p><strong>What I learned:</strong> A loop in a flowchart is an arrow back to the start, and setting previous_H = H must be the last step in each cycle so the next rise rate compares against the right reading.</p>
+            </article>
         </div>
     </section>
 

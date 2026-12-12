@@ -1050,3 +1050,12 @@ input, textarea, button, pre, code,
 .subtitle, .btn, .btn-submit, .artifact-meta, .nav-links a, .logo a {
     font-family: var(--font-pixel);
 }
+.project-group .card {
+    flex: 1 1 calc(50% - 1.5rem);
+}
+
+@media (max-width: 768px) {
+    .project-group .card {
+        flex-basis: 100%;
+    }
+}
