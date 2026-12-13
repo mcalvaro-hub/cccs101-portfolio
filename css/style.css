@@ -1172,3 +1172,60 @@ main > aside.quick-facts {
         transition: none;
     }
 }
+/* 20. Dark mode: follows the visitor's system setting (no JavaScript needed) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-text: #e5edf5;
+        --color-muted: #cbd5e1;
+        --color-subtle: #cbd5e1;
+        --color-border: #3b5368;
+        --color-surface: #10222f;
+        --color-page: #0b1720;
+        --color-tint: #14323f;
+        --glass: rgba(11, 23, 32, 0.82);
+        --glass-card: rgba(16, 34, 47, 0.92);
+        --glass-dark: rgba(5, 12, 18, 0.92);
+    }
+
+    /* Text that used the dark ocean color becomes light */
+    .about-main h2,
+    .quick-facts h2,
+    .contact-form label,
+    .hero-section h1,
+    .section-title,
+    .project-group > h2,
+    caption {
+        color: #f1f5f9;
+    }
+
+    /* Text that used the ocean blue becomes a lighter sky blue */
+    .artifact-meta,
+    .card .artifact-meta,
+    .card h3,
+    .contact-list a,
+    .quick-facts a,
+    .logo a,
+    .nav-links a,
+    .nav-links a:hover,
+    .nav-links a:focus,
+    .need-card h4,
+    .qa-list dt,
+    .reflection h3,
+    .skills-list li,
+    thead th {
+        color: #7dd3fc;
+    }
+
+    /* The current page's button keeps white text on the ocean blue fill */
+    .nav-links a.active,
+    .nav-links a.active:hover,
+    .nav-links a.active:focus {
+        color: #ffffff;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+}
